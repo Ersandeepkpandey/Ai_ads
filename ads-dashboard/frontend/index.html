@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ads Audit Dashboard</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="sidebar">
+    <div class="logo">📊 Ads Audit</div>
+    <nav>
+      <a href="#" class="nav-item active" data-view="overview">Overview</a>
+      <a href="#" class="nav-item" data-view="google">Google Ads</a>
+      <a href="#" class="nav-item" data-view="meta">Meta Ads</a>
+      <a href="#" class="nav-item" data-view="audit">Audit Report</a>
+    </nav>
+    <div class="connection-status">
+      <div class="status-item" id="google-status">
+        <span class="dot disconnected"></span> Google Ads
+      </div>
+      <div class="status-item" id="meta-status">
+        <span class="dot disconnected"></span> Meta Ads
+      </div>
+    </div>
+  </div>
+
+  <div class="main">
+    <div class="topbar">
+      <h1 id="view-title">Overview</h1>
+      <button class="btn-primary" id="refresh-btn" onclick="loadAll()">↻ Refresh</button>
+    </div>
+
+    <!-- OVERVIEW VIEW -->
+    <div id="view-overview" class="view active">
+      <div class="kpi-grid" id="kpi-grid">
+        <div class="kpi-card loading"><div class="kpi-label">Total Spend (30d)</div><div class="kpi-value" id="kpi-spend">—</div></div>
+        <div class="kpi-card loading"><div class="kpi-label">Total Clicks</div><div class="kpi-value" id="kpi-clicks">—</div></div>
+        <div class="kpi-card loading"><div class="kpi-label">Total Impressions</div><div class="kpi-value" id="kpi-impressions">—</div></div>
+        <div class="kpi-card loading"><div class="kpi-label">Total Conversions</div><div class="kpi-value" id="kpi-conversions">—</div></div>
+        <div class="kpi-card loading"><div class="kpi-label">Google Audit Score</div><div class="kpi-value" id="kpi-g-score">—</div></div>
+        <div class="kpi-card loading"><div class="kpi-label">Meta Audit Score</div><div class="kpi-value" id="kpi-m-score">—</div></div>
+      </div>
+      <div class="charts-row">
+        <div class="chart-card">
+          <h3>Spend by Platform</h3>
+          <canvas id="spend-chart"></canvas>
+        </div>
+        <div class="chart-card">
+          <h3>Conversions by Platform</h3>
+          <canvas id="conv-chart"></canvas>
+        </div>
+      </div>
+    </div>
+
+    <!-- GOOGLE VIEW -->
+    <div id="view-google" class="view">
+      <div class="table-card">
+        <h3>Google Campaigns — Last 30 Days</h3>
+        <div id="google-campaigns-table"><div class="loading-msg">Loading...</div></div>
+      </div>
+      <div class="table-card">
+        <h3>Top Keywords</h3>
+        <div id="google-keywords-table"><div class="loading-msg">Loading...</div></div>
+      </div>
+    </div>
+
+    <!-- META VIEW -->
+    <div id="view-meta" class="view">
+      <div class="table-card">
+        <h3>Meta Campaigns — Last 30 Days</h3>
+        <div id="meta-campaigns-table"><div class="loading-msg">Loading...</div></div>
+      </div>
+      <div class="table-card">
+        <h3>Ad Sets</h3>
+        <div id="meta-adsets-table"><div class="loading-msg">Loading...</div></div>
+      </div>
+    </div>
+
+    <!-- AUDIT VIEW -->
+    <div id="view-audit" class="view">
+      <div class="audit-grid">
+        <div class="audit-card" id="google-audit-card">
+          <div class="audit-header">
+            <span class="platform-badge google">Google Ads</span>
+            <div class="score-circle" id="google-score-circle">—</div>
+          </div>
+          <div class="audit-grade" id="google-grade">—</div>
+          <div class="audit-section">
+            <h4>Issues Found</h4>
+            <ul id="google-issues" class="issue-list"></ul>
+          </div>
+          <div class="audit-section">
+            <h4>Recommendations</h4>
+            <ul id="google-recs" class="rec-list"></ul>
+          </div>
+          <div class="audit-breakdown" id="google-breakdown"></div>
+        </div>
+        <div class="audit-card" id="meta-audit-card">
+          <div class="audit-header">
+            <span class="platform-badge meta">Meta Ads</span>
+            <div class="score-circle" id="meta-score-circle">—</div>
+          </div>
+          <div class="audit-grade" id="meta-grade">—</div>
+          <div class="audit-section">
+            <h4>Issues Found</h4>
+            <ul id="meta-issues" class="issue-list"></ul>
+          </div>
+          <div class="audit-section">
+            <h4>Recommendations</h4>
+            <ul id="meta-recs" class="rec-list"></ul>
+          </div>
+          <div class="audit-breakdown" id="meta-breakdown"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
