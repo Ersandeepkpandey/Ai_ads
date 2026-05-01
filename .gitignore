@@ -1,0 +1,23 @@
+# Credentials — never commit
+.env
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+dist/
+build/
+.venv/
+venv/
+env/
+
+# Claude Code tool (separate repo, not part of this project)
+ai-ads-claude/
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
